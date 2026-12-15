@@ -10,6 +10,15 @@ fn main() {
         it can be advantageous to first parse it into a different structure.\n\
         ---------------------------------------------------------------------------------\n\
         We'll therefore be leveraging the `serde` crate, which is just self-evident.\n\
+        ... and `serde_yaml` for YAML output, plus `serde_json`, hehe.\n\
         ---------------------------------------------------------------------------------"
     );
+    deserialise_into_yaml(EXAMPLE_JSON);
+}
+
+const EXAMPLE_JSON: &str = include_str!("../example.json");
+
+fn deserialise_into_yaml(json_data: &str) {
+    let yaml: serde_yaml::Value = serde_json::from_str(json_data).unwrap();
+    println!("\n{}\n", serde_yaml::to_string(&yaml).unwrap());
 }
