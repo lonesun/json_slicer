@@ -1,24 +1,7 @@
 fn main() {
     // print_json_raw(EXAMPLE_JSON);
-    /* println!
-    (
-        "---------------------------------------------------------------------------------\n\
-        Hello, world!\n\
-        ---------------------------------------------------------------------------------\n\
-        A JSON file is an expressive data format, but in many ways limited;\n\
-        its structure is rigid and inflexible, because it relies on a fixed schema.\n\
-        In circumstances where a section of the data needs to be separated from the rest,\n\
-        it can be advantageous to first parse it into a different structure.\n\
-        ---------------------------------------------------------------------------------\n\
-        We'll therefore be leveraging the `serde` crate, which is just self-evident.\n\
-        ... and `serde_yaml` for YAML output, plus `serde_json`, hehe.\n\
-        ---------------------------------------------------------------------------------"
-    ); */
+    json_slicer::greet_user();
     // deserialise_into_yaml(EXAMPLE_JSON);
-    println!
-    (
-        "Great work!"
-    );
     // serialise_into_json(&serde_yaml::from_str(EXAMPLE_JSON).unwrap());
     print_deserialised_to_original(&serde_yaml::from_str(EXAMPLE_YAML).unwrap())
 }
