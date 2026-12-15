@@ -1,0 +1,54 @@
+metadata:
+  version: '1.0'
+  created_at: 2024-01-15T10:30:00Z
+  author:
+    name: Content Team
+    email: team@example.com
+streams:
+- id: stream_001
+  title: Morning Broadcast
+  duration_minutes: 120
+  platform: twitch
+  segments:
+  - name: intro
+    start_time: 0
+    clips:
+    - id: clip_1
+      duration: 30
+  - name: main_content
+    start_time: 30
+    clips:
+    - id: clip_2
+      duration: 60
+    - id: clip_3
+      duration: 45
+- id: stream_002
+  title: Evening Talk
+  duration_minutes: 90
+  platform: youtube
+  segments:
+  - name: discussion
+    start_time: 0
+    clips:
+    - id: clip_4
+      duration: 90
+analytics:
+  total_viewers: 15000
+  engagement:
+    likes: 2500
+    comments: 1200
+    shares: 300
+    interactions_by_hour:
+    - hour: 1
+      count: 500
+      details:
+        type: like
+        rate_per_minute: 8.33
+    - hour: 2
+      count: 1200
+      details:
+        type: comment
+        rate_per_minute: 20
+  retention_metrics:
+    peak_viewers: 5000
+    average_watch_time: 45.5
