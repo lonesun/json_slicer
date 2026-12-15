@@ -1,6 +1,6 @@
 fn main() {
     // print_json_raw(EXAMPLE_JSON);
-    println!
+    /* println!
     (
         "---------------------------------------------------------------------------------\n\
         Hello, world!\n\
@@ -13,17 +13,18 @@ fn main() {
         We'll therefore be leveraging the `serde` crate, which is just self-evident.\n\
         ... and `serde_yaml` for YAML output, plus `serde_json`, hehe.\n\
         ---------------------------------------------------------------------------------"
-    );
-    deserialise_into_yaml(EXAMPLE_JSON);
+    ); */
+    // deserialise_into_yaml(EXAMPLE_JSON);
     println!
     (
         "Great work!"
     );
     // serialise_into_json(&serde_yaml::from_str(EXAMPLE_JSON).unwrap());
-    // print_deserialised_to_original(&serde_yaml::from_str(EXAMPLE_JSON).unwrap())
+    print_deserialised_to_original(&serde_yaml::from_str(EXAMPLE_YAML).unwrap())
 }
 
 const EXAMPLE_JSON: &str = include_str!("../example.json");
+const EXAMPLE_YAML: &str = include_str!("../trimmed.yaml");
 
 /// Prints the original JSON text, newlines and whitespace included.
 fn print_json_raw(json: &str) {
