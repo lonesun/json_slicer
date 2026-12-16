@@ -1,13 +1,21 @@
 fn main() {
-    // print_json_raw(EXAMPLE_JSON);
+    // print_json_raw(RAW_JSON);
     json_slicer::greet_user();
-    // deserialise_into_yaml(EXAMPLE_JSON);
-    // serialise_into_json(&serde_yaml::from_str(EXAMPLE_JSON).unwrap());
-    print_deserialised_to_original(&serde_yaml::from_str(EXAMPLE_YAML).unwrap())
+
+    let cmds = json_slicer::surface_command_line(RAW_YAML);
+    let list = cmds.unwrap();
+    let list = list.iter().enumerate().map(|(i, cmd)| format!("{}. {}", i + 1, cmd)).collect::<Vec<_>>().join("\n");
+    // println!("{:#?}", cmds);
+    println!("{}", list);
+
+    // todo: migrate these methods into a prelude group of some sort
+    // deserialise_into_yaml(RAW_JSON);
+    // serialise_into_json(&serde_yaml::from_str(RAW_JSON).unwrap());
+    // print_deserialised_to_original(&serde_yaml::from_str(RAW_YAML).unwrap())
 }
 
-const EXAMPLE_JSON: &str = include_str!("../example.json");
-const EXAMPLE_YAML: &str = include_str!("../trimmed.yaml");
+const RAW_JSON: &str = include_str!("../inbox/raw.json");
+const RAW_YAML: &str = include_str!("../inbox/raw.yaml");
 
 /// Prints the original JSON text, newlines and whitespace included.
 fn print_json_raw(json: &str) {
