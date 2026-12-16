@@ -1,1 +1,4 @@
 target/
+inbox/raw.*
+inbox/trimmed.*
+inbox/*.txt
