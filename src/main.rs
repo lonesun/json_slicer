@@ -1,18 +1,33 @@
 fn main() {
+
+
     // print_json_raw(RAW_JSON);
+
+
     json_slicer::greet_user();
 
+
     let cmds = json_slicer::surface_command_line(RAW_YAML);
+
+
     let list = cmds.unwrap();
+
+
     let list = list.iter().enumerate().map(|(i, cmd)| format!("{}. {}", i + 1, cmd)).collect::<Vec<_>>().join("\n");
+
+
     // println!("{:#?}", cmds);
     println!("{}", list);
+
+
 
     // todo: migrate these methods into a prelude group of some sort
     // deserialise_into_yaml(RAW_JSON);
     // serialise_into_json(&serde_yaml::from_str(RAW_JSON).unwrap());
     // print_deserialised_to_original(&serde_yaml::from_str(RAW_YAML).unwrap())
 }
+
+
 
 const RAW_JSON: &str = include_str!("../inbox/raw.json");
 const RAW_YAML: &str = include_str!("../inbox/raw.yaml");
