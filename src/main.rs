@@ -33,27 +33,50 @@ fn main() {
 
 }
 
-fn do_if_some_yaml(cli: &Cli) {
-    if let Some(yaml) = cli.yaml.as_deref() {
-        print_cmds(Cli::surface_command_line(yaml));
-    }
-}
+fn do_if_some_yaml(cli: &Cli)
+{ // -----------------------------------------------
+    if let Some(yaml) = cli.yaml.as_deref()
+    { print_cmds(Cli::surface_command_line(yaml)); }
+} // -----------------------------------------------
 
-fn consume_json(cli: &Cli) {
-    if let Some(json) = cli.json.as_deref() {
-        json_slicer::format::print_json_raw(json);
-    }
-}
+fn consume_json(cli: &Cli)
+{ // -----------------------------------------------
+    if let Some(json) = cli.json.as_deref()
+    { json_slicer::format::print_json_raw(json); }
+} // -----------------------------------------------
 
-fn consume_yaml(cli: &Cli) {
-    if let Some(yaml) = cli.yaml.as_deref() {
-        json_slicer::format::print_yaml_raw(yaml);
-    }
-}
+fn consume_yaml(cli: &Cli)
+{ // -----------------------------------------------
+    if let Some(yaml) = cli.yaml.as_deref()
+    { json_slicer::format::print_yaml_raw(yaml); }
+} // -----------------------------------------------
 
-fn print_cmds(cmds: Result<Vec<String>, serde_yaml::Error>) {
-    match cmds {
+/// Prints a list of commands, or else errors, from `Cli::surface_command_line()`.
+/// 
+/// ---
+/// ## Usage
+/// The `print_formatted()` function consumes the list of commands, printing them nicely.
+/// Uniquely, it accepts the result of YAML parsing directly, instead of requiring an
+/// intermediate step of assigning the result to a variable.
+/// 
+/// ```rust
+/// print_cmds(Cli::surface_command_line(yaml));
+/// // returns a Result<Vec<String> (Ok) or a serde_yaml::Error (Err)
+/// ```
+/// 
+/// Correspondingly, in order to evolve and/or maintain the function, the result of
+/// `surface_command_line(yaml)` should be borne in mind. This could probably be handled
+/// in a more modular manner, but it's probably worthwhile to gain exposure to functions
+/// which consume (as a parameter) the output of other functions.
+/// 
+/// ## Notes
+/// Once the `Vec<String>` is obtained, it finally is assigned, via `Ok()`, to the
+/// variable `list`.
+fn print_cmds(cmds: Result<Vec<String>, serde_yaml::Error>)
+{ // -----------------------------------------------------------------------------
+    match cmds
+    { // -------------------------------------------------------------------------
         Ok(list) => { json_slicer::format::print_formatted(list); }
         Err(err) => eprintln!("Error parsing YAML: {err}"),
-    }
+    } // -------------------------------------------------------------------------
 }
