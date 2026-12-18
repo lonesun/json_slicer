@@ -10,8 +10,8 @@ fn main() {
         It first parses the arguments provided to the (c)ommand-(l)ine (i)nterface; these\n\
         are assigned to the `cli` variable, so that subsequent code can use them.\n\
         ------------------------------------------------------------------------------------"
-    );
-    let cli = Cli::parse();
+    ); let cli = Cli::parse();
+
 
     println!(
         "------------------------------------------------------------------------------------\n\
@@ -20,9 +20,9 @@ fn main() {
         Once the arguments have been parsed into the program, consumers run against them.\n\
         If you are running the program, this is where in the code that it happens.\n\
         ------------------------------------------------------------------------------------"
-    );
-    consume_json(&cli);
-    consume_yaml(&cli);
+    ); consume_json(&cli); consume_yaml(&cli);
+
+
 
     if let Some(yaml) = cli.yaml.as_deref() {
         print_cmds(Cli::surface_command_line(yaml));
@@ -52,15 +52,15 @@ fn consume_yaml(cli: &Cli) {
 
 fn print_cmds(cmds: Result<Vec<String>, serde_yaml::Error>) {
     match cmds {
-        Ok(list) => {
-            let formatted = list
-                .iter()
-                .enumerate()
-                .map(|(i, cmd)| format!("{}. {}", i + 1, cmd))
-                .collect::<Vec<_>>()
-                .join("\n");
-            println!("{formatted}");
-        }
+        Ok(list) => { json_slicer::format::print_formatted(list); }
+        //        let formatted = list
+        //         .iter()
+        //         .enumerate()
+        //         .map(|(i, cmd)| format!("{}. {}", i + 1, cmd))
+        //         .collect::<Vec<_>>()
+        //         .join("\n");
+        //     println!("{formatted}");
+        // }
         Err(err) => eprintln!("Error parsing YAML: {err}"),
     }
 }

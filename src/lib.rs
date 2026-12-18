@@ -1,5 +1,6 @@
 use clap::Parser;
 use serde_yaml::Value;
+pub mod format;
 
 pub fn greet_user() {
     println!
