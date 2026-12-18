@@ -32,6 +32,15 @@ impl Cli
         let data: Value = serde_yaml::from_str(yaml)?;
         let mut commands = Vec::new();
 
+		// note to friends/self:
+		// Rust's grammar is a little peculiar, so wherever you encounter syntax like
+		//     `if let Some(variable) = function()`
+		// it really means "if Some[thing] results from function(), let variable = the result of function()",
+		// or even just:
+		//     - evaluate `function()` and check if a `Some` results.
+		//     - assign the `Some` to the variable
+		// --- afterthought:
+		// would `if Some(function()) let variable = Some` be clearer for newbies and seniors alike?
 	    if let Some(requests) = data.get("requests").and_then(Value::as_sequence)
 		{ // ---------------------------------------------------------------------------
 			for req in requests
@@ -46,9 +55,9 @@ impl Cli
 							.and_then(|c| c.get("original"))
 							.and_then(Value::as_str)
 						{ commands.push(cmd.to_owned());                                }
-						/* end: for-loop (resp in responses)                         */ }
-						/* end: if let Some(responses)                               */ }
-						/* end: for-loop (req in requests)                           */ }
-						/* end: data.get("requests") and its Value::as_sequence      */ }
+						/* ends: for-loop (resp in responses)                     -> */ }
+						/* ends: if let Some(responses)                           -> */ }
+						/* ends: for-loop (req in requests)                       -> */ }
+						/* ends: data.get("requests") and its Value::as_sequence  -> */ }
 
-        Ok(commands) /* end: surface_command_line(yaml) */ } /*end: impl Cli */ }
+        Ok(commands) /* ends: surface_command_line(yaml) -> */ } /* ends: impl Cli -> */ }

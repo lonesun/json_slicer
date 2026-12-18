@@ -12,7 +12,6 @@ fn main() {
         ------------------------------------------------------------------------------------"
     ); let cli = Cli::parse();
 
-
     println!(
         "------------------------------------------------------------------------------------\n\
         CONSUMERS\n\
@@ -26,7 +25,7 @@ fn main() {
         "------------------------------------------------------------------------------------\n\
         FUNCTIONALITY\n\
         ------------------------------------------------------------------------------------\n\
-        Once the program has the data, it can process it. This is where YAML is handled and
+        Once the program has the data, it can process it. This is where YAML is handled and\n\
         commands are extracted."
     ); do_if_some_yaml(&cli);
 
@@ -51,7 +50,7 @@ fn consume_yaml(cli: &Cli)
     { json_slicer::format::print_yaml_raw(yaml); }
 } // -----------------------------------------------
 
-/// Prints a list of commands, or else errors, from `Cli::surface_command_line()`.
+/// Prints a **list of commands**, or else errors, from `Cli::surface_command_line()`.
 /// 
 /// ---
 /// ## Usage
@@ -64,10 +63,10 @@ fn consume_yaml(cli: &Cli)
 /// // returns a Result<Vec<String> (Ok) or a serde_yaml::Error (Err)
 /// ```
 /// 
-/// Correspondingly, in order to evolve and/or maintain the function, the result of
-/// `surface_command_line(yaml)` should be borne in mind. This could probably be handled
-/// in a more modular manner, but it's probably worthwhile to gain exposure to functions
-/// which consume (as a parameter) the output of other functions.
+/// In order to evolve and/or maintain the function, the result of `surface_command_line(yaml)`
+/// should be borne in mind. This could probably be handled in a more modular manner, but it's
+/// probably worthwhile to gain exposure to functions which consume (as a parameter)
+/// the output of other functions.
 /// 
 /// ## Notes
 /// Once the `Vec<String>` is obtained, it finally is assigned, via `Ok()`, to the
