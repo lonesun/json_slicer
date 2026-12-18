@@ -53,14 +53,6 @@ fn consume_yaml(cli: &Cli) {
 fn print_cmds(cmds: Result<Vec<String>, serde_yaml::Error>) {
     match cmds {
         Ok(list) => { json_slicer::format::print_formatted(list); }
-        //        let formatted = list
-        //         .iter()
-        //         .enumerate()
-        //         .map(|(i, cmd)| format!("{}. {}", i + 1, cmd))
-        //         .collect::<Vec<_>>()
-        //         .join("\n");
-        //     println!("{formatted}");
-        // }
         Err(err) => eprintln!("Error parsing YAML: {err}"),
     }
 }
