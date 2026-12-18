@@ -1,3 +1,6 @@
+use clap::Parser;
+use serde_yaml::Value;
+
 pub fn greet_user() {
     println!
     (
@@ -12,9 +15,6 @@ pub fn greet_user() {
     );
 }
 
-use clap::Parser;
-use serde_yaml::Value;
-
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 pub struct Cli {
@@ -25,9 +25,9 @@ pub struct Cli {
 }
 
 impl Cli {
-	pub fn surface_command_line(yaml: &str) -> Result<Vec<String>, serde_yaml::Error> {
-	let data: Value = serde_yaml::from_str(yaml)?;
-	let mut commands = Vec::new();
+    pub fn surface_command_line(yaml: &str) -> Result<Vec<String>, serde_yaml::Error> {
+        let data: Value = serde_yaml::from_str(yaml)?;
+        let mut commands = Vec::new();
 
 	    if let Some(requests) = data.get("requests").and_then(Value::as_sequence) {
 			for req in requests {
@@ -44,6 +44,6 @@ impl Cli {
 		    }
 	    }
 
-	Ok(commands)
-	}
+        Ok(commands)
+    }
 }
