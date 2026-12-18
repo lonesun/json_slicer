@@ -1,55 +1,66 @@
+use clap::Parser;
+use json_slicer::Cli;
+
 fn main() {
+    println!(
+        "------------------------------------------------------------------------------------\n\
+        INTRODUCTION:\n\
+        ------------------------------------------------------------------------------------\n\
+        This program, as a cascade of helpers, has stops for processing JSON and YAML files.\n\
+        It first parses the arguments provided to the (c)ommand-(l)ine (i)nterface; these\n\
+        are assigned to the `cli` variable, so that subsequent code can use them.\n\
+        ------------------------------------------------------------------------------------"
+    );
+    let cli = Cli::parse();
 
+    println!(
+        "------------------------------------------------------------------------------------\n\
+        CONSUMERS\n\
+        ------------------------------------------------------------------------------------\n\
+        Once the arguments have been parsed into the program, consumers run against them.\n\
+        If you are running the program, this is where in the code that it happens.\n\
+        ------------------------------------------------------------------------------------"
+    );
+    consume_json(&cli);
+    consume_yaml(&cli);
 
-    // print_json_raw(RAW_JSON);
-
-
-    json_slicer::greet_user();
-
-
-    let cmds = json_slicer::surface_command_line(RAW_YAML);
-
-
-    let list = cmds.unwrap();
-
-
-    let list = list.iter().enumerate().map(|(i, cmd)| format!("{}. {}", i + 1, cmd)).collect::<Vec<_>>().join("\n");
-
-
-    // println!("{:#?}", cmds);
-    println!("{}", list);
-
-
-
-    // todo: migrate these methods into a prelude group of some sort
-    // deserialise_into_yaml(RAW_JSON);
-    // serialise_into_json(&serde_yaml::from_str(RAW_JSON).unwrap());
-    // print_deserialised_to_original(&serde_yaml::from_str(RAW_YAML).unwrap())
+    if let Some(yaml) = cli.yaml.as_deref() {
+        print_cmds(Cli::surface_command_line(yaml));
+    }
 }
-
-
-
-const RAW_JSON: &str = include_str!("../inbox/raw.json");
-const RAW_YAML: &str = include_str!("../inbox/raw.yaml");
 
 /// Prints the original JSON text, newlines and whitespace included.
 fn print_json_raw(json: &str) {
     println!("{}", json);
 }
 
-fn deserialise_into_yaml(json_data: &str) {
-    let yaml: serde_yaml::Value = serde_json::from_str(json_data).unwrap();
-    println!("\n{}\n", serde_yaml::to_string(&yaml).unwrap());
+fn print_yaml_raw(yaml: &str) {
+    println!("{yaml}");
 }
 
-/// Serialises YAML into JSON format, sans newlines and sans whitespace.
-fn print_serialise_into_json(yaml: &serde_yaml::Value) {
-    println!("{}", serde_json::to_string(&yaml).unwrap());
+fn consume_json(cli: &Cli) {
+    if let Some(json) = cli.json.as_deref() {
+        print_json_raw(json);
+    }
 }
 
-fn print_deserialised_to_original(yaml: &serde_yaml::Value) {
-    let compressed_json = serde_json::to_string(&yaml).unwrap();
+fn consume_yaml(cli: &Cli) {
+    if let Some(yaml) = cli.yaml.as_deref() {
+        print_yaml_raw(yaml);
+    }
+}
 
-    // expand it out with its newlines and whitespace again:
-    println!("{}", serde_json::to_string_pretty(&yaml).unwrap());
+fn print_cmds(cmds: Result<Vec<String>, serde_yaml::Error>) {
+    match cmds {
+        Ok(list) => {
+            let formatted = list
+                .iter()
+                .enumerate()
+                .map(|(i, cmd)| format!("{}. {}", i + 1, cmd))
+                .collect::<Vec<_>>()
+                .join("\n");
+            println!("{formatted}");
+        }
+        Err(err) => eprintln!("Error parsing YAML: {err}"),
+    }
 }
