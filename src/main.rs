@@ -22,8 +22,18 @@ fn main() {
         ------------------------------------------------------------------------------------"
     ); consume_json(&cli); consume_yaml(&cli);
 
+    println!(
+        "------------------------------------------------------------------------------------\n\
+        FUNCTIONALITY\n\
+        ------------------------------------------------------------------------------------\n\
+        Once the program has the data, it can process it. This is where YAML is handled and
+        commands are extracted."
+    ); do_if_some_yaml(&cli);
 
 
+}
+
+fn do_if_some_yaml(cli: &Cli) {
     if let Some(yaml) = cli.yaml.as_deref() {
         print_cmds(Cli::surface_command_line(yaml));
     }
