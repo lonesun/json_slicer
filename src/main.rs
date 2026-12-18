@@ -41,13 +41,13 @@ fn do_if_some_yaml(cli: &Cli)
 fn consume_json(cli: &Cli)
 { // -----------------------------------------------
     if let Some(json) = cli.json.as_deref()
-    { json_slicer::format::print_json_raw(json); }
+    { let content = std::fs::read_to_string(json).unwrap(); json_slicer::format::print_json_raw(&content); }
 } // -----------------------------------------------
 
 fn consume_yaml(cli: &Cli)
 { // -----------------------------------------------
     if let Some(yaml) = cli.yaml.as_deref()
-    { json_slicer::format::print_yaml_raw(yaml); }
+    { let content = std::fs::read_to_string(yaml).unwrap(); json_slicer::format::print_yaml_raw(&content); }
 } // -----------------------------------------------
 
 /// Prints a **list of commands**, or else errors, from `Cli::surface_command_line()`.
