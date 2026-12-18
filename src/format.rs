@@ -7,3 +7,14 @@ pub fn print_formatted(list: Vec<String>) {
         .join("\n");
     println!("{formatted}");
 }
+
+
+/// Prints the original JSON text, newlines and whitespace included.
+pub fn print_json_raw(json: &str) {
+    println!("{}", json);
+}
+
+/// Prints the original YAML text.
+pub fn print_yaml_raw(yaml: &str) {
+    println!("{yaml}");
+}

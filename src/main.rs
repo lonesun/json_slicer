@@ -29,24 +29,15 @@ fn main() {
     }
 }
 
-/// Prints the original JSON text, newlines and whitespace included.
-fn print_json_raw(json: &str) {
-    println!("{}", json);
-}
-
-fn print_yaml_raw(yaml: &str) {
-    println!("{yaml}");
-}
-
 fn consume_json(cli: &Cli) {
     if let Some(json) = cli.json.as_deref() {
-        print_json_raw(json);
+        json_slicer::format::print_json_raw(json);
     }
 }
 
 fn consume_yaml(cli: &Cli) {
     if let Some(yaml) = cli.yaml.as_deref() {
-        print_yaml_raw(yaml);
+        json_slicer::format::print_yaml_raw(yaml);
     }
 }
 
