@@ -25,26 +25,30 @@ pub struct Cli {
     pub json: Option<String>,
 }
 
-impl Cli {
-    pub fn surface_command_line(yaml: &str) -> Result<Vec<String>, serde_yaml::Error> {
+impl Cli
+{ // -----------------------------------------------------------------------------------
+    pub fn surface_command_line(yaml: &str) -> Result<Vec<String>, serde_yaml::Error>
+	{ // -------------------------------------------------------------------------------
         let data: Value = serde_yaml::from_str(yaml)?;
         let mut commands = Vec::new();
 
-	    if let Some(requests) = data.get("requests").and_then(Value::as_sequence) {
-			for req in requests {
-			    if let Some(responses) = req.get("response").and_then(Value::as_sequence) {
-					for resp in responses {
+	    if let Some(requests) = data.get("requests").and_then(Value::as_sequence)
+		{ // ---------------------------------------------------------------------------
+			for req in requests
+			{ // -----------------------------------------------------------------------
+			    if let Some(responses) = req.get("response").and_then(Value::as_sequence)
+				{ // -------------------------------------------------------------------
+					for resp in responses
+					{ // ---------------------------------------------------------------
 					    if let Some(cmd) = resp
 							.get("toolSpecificData")
 							.and_then(|d| d.get("commandLine"))
 							.and_then(|c| c.get("original"))
 							.and_then(Value::as_str)
-						{ commands.push(cmd.to_owned()); }
-					}
-			    }
-		    }
-	    }
+						{ commands.push(cmd.to_owned());                                }
+						/* end: for-loop (resp in responses)                         */ }
+						/* end: if let Some(responses)                               */ }
+						/* end: for-loop (req in requests)                           */ }
+						/* end: data.get("requests") and its Value::as_sequence      */ }
 
-        Ok(commands)
-    }
-}
+        Ok(commands) /* end: surface_command_line(yaml) */ } /*end: impl Cli */ }
