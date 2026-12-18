@@ -54,10 +54,10 @@ impl Cli
 							.and_then(|d| d.get("commandLine"))
 							.and_then(|c| c.get("original"))
 							.and_then(Value::as_str)
-						{ commands.push(cmd.to_owned());                                }
-						/* ends: for-loop (resp in responses)                     -> */ }
-						/* ends: if let Some(responses)                           -> */ }
-						/* ends: for-loop (req in requests)                       -> */ }
-						/* ends: data.get("requests") and its Value::as_sequence  -> */ }
+						{ commands.push(cmd.to_owned());                                } // 5. push each `toolSpecificData.commandLind.original` into the `Vec::new()` named `commands`
+						/* ends: for-loop (resp in responses)                     -> */ } // 4. loop over each `response` JSON object
+						/* ends: if let Some(responses)                           -> */ } // 3. run `get()` against `response` within the request
+						/* ends: for-loop (req in requests)                       -> */ } // 2. loop over each request
+						/* ends: data.get("requests") and its Value::as_sequence  -> */ } // 1. run `get()` against `data` for `requests` 
 
         Ok(commands) /* ends: surface_command_line(yaml) -> */ } /* ends: impl Cli -> */ }
