@@ -22,6 +22,8 @@ const ROOT_SUB_SUB: &str = "interactions_by_hour";
 const ROOT_SUB_SUB_SUB: &str = "details";
 const ROOT_SUB_SUB_SUB_SUB: &str = "rate_per_minute";
 
+const INLET: &[&str] = &["analytics", "engagement", "interactions_by_hour", "details", "rate_per_minute"];
+
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 pub struct Cli {
@@ -47,19 +49,19 @@ impl Cli
 		//     - assign the `Some` to the variable
 		// --- afterthought:
 		// would `if Some(function()) let variable = Some` be clearer for newbies and seniors alike?
-		if let Some(requests) = data.get(ROOT).and_then(Value::as_sequence)
+		if let Some(requests) = recurse_yaml_dyn(data.get(INLET[0].as_str()))
 		{ // ---------------------------------------------------------------------------
 			for req in requests
 			{ // -----------------------------------------------------------------------
-				if let Some(responses) = req.get(ROOT_SUB).and_then(Value::as_sequence)
+				if let Some(responses) = recurse_yaml_dyn(req.get(INLET[1].as_str()))
 				{ // -------------------------------------------------------------------
 					for resp in responses
 					{ // ---------------------------------------------------------------
 					    if let Some(cmd) = resp
-							.get(ROOT_SUB_SUB)
-							.and_then(|d| d.get(ROOT_SUB_SUB_SUB))
-							.and_then(|c| c.get(ROOT_SUB_SUB_SUB_SUB))
-							.and_then(Value::as_str)
+							.get(INLET[2])
+							.and_then(|d| recurse_yaml_dyn(d.get(INLET[3]).as_str()))
+							.and_then(|c| recurse_yaml_dyn(c.get(INLET[4]).as_str()))
+							.and_then(|v| Some(v.as_ptr()))
 						{ commands.push(cmd.to_owned());                                } // 5. push each `toolSpecificData.commandLind.original` into the `Vec::new()` named `commands`
 						/* ends: for-loop (resp in responses)                     -> */ } // 4. loop over each `response` JSON object
 						/* ends: if let Some(responses)                           -> */ } // 3. run `get()` against `response` within the request
@@ -67,3 +69,30 @@ impl Cli
 						/* ends: data.get("requests") and its Value::as_sequence  -> */ } // 1. run `get()` against `data` for `requests` 
 
 		Ok(commands) /* ends: surface_command_line(yaml) -> */ } /* ends: impl Cli -> */ }
+
+/// `(WIP)` Helper to handle recursive YAML / JSON structures.
+/// 
+/// ---
+/// A YAML or JSON data structure is not always a flat map, and yet `Value.as_sequence` and
+/// `Value.as_str` only work on certain types, which means that a structure is baked into
+/// specific forms unless a helper checks types first and supplies the correct method on `Value`.
+/// 
+/// ## Problem
+/// In order to traverse nested structures safely, we need to check the type first.
+/// ```rust,ignore
+/// if let Some(v) = resp.get(x).and_then(Value.as_sequence);
+/// ```
+/// ## Better
+/// ```rust,ignore
+/// if let Some(v) = recurse_yaml_dyn(resp.get(x));
+/// ```
+fn recurse_yaml_dyn(node: Option<&Value>) -> Option<&[Value]>
+{ // -----------------------------------------------------------------------------------
+	let v = node?;
+	     if v.is_sequence() { v.as_sequence().map(Vec::as_slice) }
+	else if v.is_mapping()  { Some(std::slice::from_ref(v))      }
+	else if v.is_string()   { Some(std::slice::from_ref(v))      }
+	else if v.is_number()   { Some(std::slice::from_ref(v))      }
+	else if v.is_bool()     { Some(std::slice::from_ref(v))      }
+	else                    { None                               }
+} // -----------------------------------------------------------------------------------
