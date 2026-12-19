@@ -19,8 +19,8 @@ fn main() {
         Once the arguments have been parsed into the program, consumers run against them.\n\
         If you are running the program, this is where in the code that it happens.\n\
         ------------------------------------------------------------------------------------"
-    ); let content_json = consume_json(&cli); let content_yaml = consume_yaml(&cli);
-
+    ); let content_json = consume_json(&cli);
+       let content_yaml = consume_yaml(&cli);
     println!(
         "------------------------------------------------------------------------------------\n\
         FUNCTIONALITY\n\
