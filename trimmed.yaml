@@ -1,13 +1,13 @@
 analytics:                      # <- DEPTH: INLET[0]
   total_viewers: 15000          # <- DEPTH: INLET[1]
   engagement:
-    likes: 2500                 # <- DEPTH: INLET[2]
+    likes: 2500                 # <- DEPTH: INLET[X]
     comments: 1200
     shares: 300
-    interactions_by_hour:       # <- DEPTH: INLET[3]
+    interactions_by_hour:       # <- DEPTH: INLET[2]
     - hour: 1
       count: 500
-      details:
+      details:                  # <- DEPTH: INLET[3]
         type: like
         rate_per_minute: 8.33   # <- DEPTH: INLET[4]
     - hour: 2
