@@ -37,4 +37,4 @@ The most advantageous part is being able to save the parts of the data you care 
 Basically, YAML is easier to read and edit, so after converting JSON to YAML, you can quickly find and modify the parts you need, or just inspect them and keep them.
 
 ## Future plans
-My other `klask_make` project uses the `klask` crate to transmute command-line input into a basic UI, which makes everything more interactive and approachable for non-technical users. I plan to add similar support here so that navigating JSON data becomes easier and more visual.
+My other [`klask_make`](https://github.com/lonesun/klask_make) project uses the `klask` crate to transmute command-line input into a basic UI, which makes everything more interactive and approachable for non-technical users. I plan to add similar support here so that navigating JSON data becomes easier and more visual.
