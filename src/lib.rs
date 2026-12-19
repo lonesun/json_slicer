@@ -43,11 +43,12 @@ impl Cli
 	pub fn key(&self) -> Vec<String>
 	{ self.inlets.clone() }
   // -----------------------------------------------------------------------------------
-	pub fn surface_command_line(yaml: &str) -> Result<Vec<String>, serde_yaml::Error>
+	pub fn surface_command_line(&self, yaml: &str) -> Result<Vec<String>, serde_yaml::Error>
 	{ // -------------------------------------------------------------------------------
 		let data: Value = serde_yaml::from_str(yaml)?;
-		let key = Cli::key(inlets);
+		let key = self.key();
 		let mut commands = Vec::new();
+		if key.len() < 2 { return Ok(commands); }
 
 		// note to friends/self:
 		// Rust's grammar is a little peculiar, so wherever you encounter syntax like
@@ -66,7 +67,7 @@ impl Cli
 				{ // -------------------------------------------------------------------
 					for resp in responses
 					{ // ---------------------------------------------------------------
-						commands.extend(collect_yaml_strings(Some(resp), &[key[2..]]));
+						commands.extend(collect_yaml_strings(Some(resp), &key[2..]));
 
 
 
@@ -83,14 +84,14 @@ impl Cli
 /// 
 /// ---
 /// This flattens sequences and returning scalar leaves as owned strings.
-fn collect_yaml_strings(node: Option<&Value>, path: &[&str]) -> Vec<String>
+fn collect_yaml_strings(node: Option<&Value>, path: &[String]) -> Vec<String>
 { // -----------------------------------------------------------------------------------
 	let Some(node) = node else { return Vec::new(); };
 	// if there's a first key, follow it
 	if let Some(key) = path.first()
 	{ // -------------------------------------------------------------------------------
 		return match node { // - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-			Value::Mapping(_) => collect_yaml_strings(node.get(*key), &path[1..]),
+			Value::Mapping(_) => collect_yaml_strings(node.get(key.as_str()), &path[1..]),
 			Value::Sequence(values) => values
 				.iter()
 				.flat_map(|value| collect_yaml_strings(Some(value), path))

@@ -27,15 +27,15 @@ fn main() {
         ------------------------------------------------------------------------------------\n\
         Once the program has the data, it can process it. This is where YAML is handled and\n\
         commands are extracted."
-    ); let live_json = do_if_some_json(content_json); do_if_some_yaml(live_json);
+    ); let live_json = do_if_some_json(content_json); do_if_some_yaml(&cli, live_json);
 
 
 }
 
-fn do_if_some_yaml(content: Option<String>)
+fn do_if_some_yaml(cli: &Cli, content: Option<String>)
 { // -----------------------------------------------
     if let Some(yaml) = content.as_deref()
-    { print_cmds(Cli::surface_command_line(yaml)); }
+    { print_cmds(cli.surface_command_line(yaml)); }
 } // -----------------------------------------------
 
 fn do_if_some_json(content: Option<String>) -> Option<String>
