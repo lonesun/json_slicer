@@ -16,7 +16,10 @@ pub fn greet_user() {
     );
 }
 
-const INLET: &[&str] = &["analytics", "engagement", "interactions_by_hour", "details", "type"];
+const PATTERN: &[&[&str]] = &[ // =====================================================
+	&["analytics", "engagement", "interactions_by_hour", "details", "type"],            // example.json schema
+	&["analytics", "engagement", "interactions_by_hour", "details", "rate_per_minute"], // example.json (alt)
+]; // =================================================================================
 
 fn parse_inlet(value: &str) -> Result<String, String>
 { // --------------------------------------------------
@@ -34,6 +37,8 @@ pub struct Cli {
     pub yaml: Option<String>,
     #[arg(short, long)]
     pub json: Option<String>,
+	#[arg(short, long, conflicts_with = "inlets")]
+	pub pattern: Option<usize>,
 	#[arg(short, long, value_delimiter = ',', value_parser = parse_inlet)]
 	pub inlets: Vec<String>
 }
@@ -41,8 +46,11 @@ pub struct Cli {
 impl Cli
 { // -----------------------------------------------------------------------------------
 	pub fn key(&self) -> Vec<String>
-	{ self.inlets.clone() }
-  // -----------------------------------------------------------------------------------
+	{ // -------------------------------------------------------------------------------
+		if !self.inlets.is_empty() { return self.inlets.clone(); }
+		let Some(pattern) = PATTERN.get(self.pattern.unwrap_or(0)) else { return Vec::new(); };
+		pattern.iter().map(|s| (*s).to_owned()).collect()
+	} // -------------------------------------------------------------------------------
 	pub fn surface_command_line(&self, yaml: &str) -> Result<Vec<String>, serde_yaml::Error>
 	{ // -------------------------------------------------------------------------------
 		let data: Value = serde_yaml::from_str(yaml)?;
