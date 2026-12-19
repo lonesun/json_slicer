@@ -19,7 +19,7 @@ fn main() {
         Once the arguments have been parsed into the program, consumers run against them.\n\
         If you are running the program, this is where in the code that it happens.\n\
         ------------------------------------------------------------------------------------"
-    ); consume_json(&cli); consume_yaml(&cli);
+    ); let content_json = consume_json(&cli); let content_yaml = consume_yaml(&cli);
 
     println!(
         "------------------------------------------------------------------------------------\n\
@@ -27,27 +27,27 @@ fn main() {
         ------------------------------------------------------------------------------------\n\
         Once the program has the data, it can process it. This is where YAML is handled and\n\
         commands are extracted."
-    ); do_if_some_yaml(&cli);
+    ); do_if_some_yaml(content_yaml);
 
 
 }
 
-fn do_if_some_yaml(cli: &Cli)
+fn do_if_some_yaml(content: Option<String>)
 { // -----------------------------------------------
-    if let Some(yaml) = cli.yaml.as_deref()
+    if let Some(yaml) = content.as_deref()
     { print_cmds(Cli::surface_command_line(yaml)); }
 } // -----------------------------------------------
 
-fn consume_json(cli: &Cli)
+fn consume_json(cli: &Cli) -> Option<String>
 { // -----------------------------------------------
     if let Some(json) = cli.json.as_deref()
-    { let content = std::fs::read_to_string(json).unwrap(); json_slicer::format::print_json_raw(&content); }
+    { let content = std::fs::read_to_string(json).unwrap(); Some(content) } else { None }
 } // -----------------------------------------------
 
-fn consume_yaml(cli: &Cli)
+fn consume_yaml(cli: &Cli) -> Option<String>
 { // -----------------------------------------------
     if let Some(yaml) = cli.yaml.as_deref()
-    { let content = std::fs::read_to_string(yaml).unwrap(); json_slicer::format::print_yaml_raw(&content); }
+    { let content = std::fs::read_to_string(yaml).unwrap(); Some(content) } else { None }
 } // -----------------------------------------------
 
 /// Prints a **list of commands**, or else errors, from `Cli::surface_command_line()`.
@@ -79,3 +79,13 @@ fn print_cmds(cmds: Result<Vec<String>, serde_yaml::Error>)
         Err(err) => eprintln!("Error parsing YAML: {err}"),
     } // -------------------------------------------------------------------------
 }
+
+fn print_raw(cli: &Cli)
+{ // ----------------------------------------------------------------------------------------------
+    // assign content from files to local vars
+    let json_content = std::fs::read_to_string(cli.json.as_deref().unwrap()).unwrap();
+    let yaml_content = std::fs::read_to_string(cli.yaml.as_deref().unwrap()).unwrap();
+    // print raw JSON and YAML
+    json_slicer::format::print_json_raw(&json_content);
+    json_slicer::format::print_yaml_raw(&yaml_content);
+} // ----------------------------------------------------------------------------------------------
