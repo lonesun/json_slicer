@@ -18,6 +18,15 @@ pub fn greet_user() {
 
 const INLET: &[&str] = &["analytics", "engagement", "interactions_by_hour", "details", "type"];
 
+fn parse_inlet(value: &str) -> Result<String, String>
+{ // --------------------------------------------------
+    let value = value.trim();
+	// ------------------------------------------------
+    (!value.is_empty())
+        .then(|| value.to_owned())
+        .ok_or_else(|| "Provide a key path, please".into())
+} // --------------------------------------------------
+
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 pub struct Cli {
@@ -25,13 +34,19 @@ pub struct Cli {
     pub yaml: Option<String>,
     #[arg(short, long)]
     pub json: Option<String>,
+	#[arg(short, long, value_delimiter = ',', value_parser = parse_inlet)]
+	pub inlets: Vec<String>
 }
 
 impl Cli
 { // -----------------------------------------------------------------------------------
+	pub fn key(&self) -> Vec<String>
+	{ self.inlets.clone() }
+  // -----------------------------------------------------------------------------------
 	pub fn surface_command_line(yaml: &str) -> Result<Vec<String>, serde_yaml::Error>
 	{ // -------------------------------------------------------------------------------
 		let data: Value = serde_yaml::from_str(yaml)?;
+		let key = Cli::key(inlets);
 		let mut commands = Vec::new();
 
 		// note to friends/self:
@@ -43,15 +58,15 @@ impl Cli
 		//     - assign the `Some` to the variable
 		// --- afterthought:
 		// would `if Some(function()) let variable = Some` be clearer for newbies and seniors alike?
-		if let Some(requests) = recurse_yaml_dyn(data.get(INLET[0]))
+		if let Some(requests) = recurse_yaml_dyn(data.get(&key[0]))
 		{ // ---------------------------------------------------------------------------
 			for req in requests
 			{ // -----------------------------------------------------------------------
-				if let Some(responses) = recurse_yaml_dyn(req.get(INLET[1]))
+				if let Some(responses) = recurse_yaml_dyn(req.get(&key[1]))
 				{ // -------------------------------------------------------------------
 					for resp in responses
 					{ // ---------------------------------------------------------------
-						commands.extend(collect_yaml_strings(Some(resp), &INLET[2..]));
+						commands.extend(collect_yaml_strings(Some(resp), &[key[2..]]));
 
 
 
