@@ -16,7 +16,7 @@ pub fn greet_user() {
     );
 }
 
-const INLET: &[&str] = &["analytics", "engagement", "interactions_by_hour", "details", "rate_per_minute"];
+const INLET: &[&str] = &["analytics", "engagement", "interactions_by_hour", "details", "type"];
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
@@ -43,26 +43,59 @@ impl Cli
 		//     - assign the `Some` to the variable
 		// --- afterthought:
 		// would `if Some(function()) let variable = Some` be clearer for newbies and seniors alike?
-		if let Some(requests) = recurse_yaml_dyn(data.get(INLET[0].as_str()))
+		if let Some(requests) = recurse_yaml_dyn(data.get(INLET[0]))
 		{ // ---------------------------------------------------------------------------
 			for req in requests
 			{ // -----------------------------------------------------------------------
-				if let Some(responses) = recurse_yaml_dyn(req.get(INLET[1].as_str()))
+				if let Some(responses) = recurse_yaml_dyn(req.get(INLET[1]))
 				{ // -------------------------------------------------------------------
 					for resp in responses
 					{ // ---------------------------------------------------------------
-					    if let Some(cmd) = resp
-							.get(INLET[2])
-							.and_then(|d| recurse_yaml_dyn(d.get(INLET[3]).as_str()))
-							.and_then(|c| recurse_yaml_dyn(c.get(INLET[4]).as_str()))
-							.and_then(|v| Some(v.as_ptr()))
-						{ commands.push(cmd.to_owned());                                } // 5. push each `toolSpecificData.commandLind.original` into the `Vec::new()` named `commands`
+						commands.extend(collect_yaml_strings(Some(resp), &INLET[2..]));
+
+
+
+
+						
 						/* ends: for-loop (resp in responses)                     -> */ } // 4. loop over each `response` JSON object
 						/* ends: if let Some(responses)                           -> */ } // 3. run `get()` against `response` within the request
 						/* ends: for-loop (req in requests)                       -> */ } // 2. loop over each request
 						/* ends: data.get("requests") and its Value::as_sequence  -> */ } // 1. run `get()` against `data` for `requests` 
 
 		Ok(commands) /* ends: surface_command_line(yaml) -> */ } /* ends: impl Cli -> */ }
+
+/// Recursively follow a key path.
+/// 
+/// ---
+/// This flattens sequences and returning scalar leaves as owned strings.
+fn collect_yaml_strings(node: Option<&Value>, path: &[&str]) -> Vec<String>
+{ // -----------------------------------------------------------------------------------
+	let Some(node) = node else { return Vec::new(); };
+	// if there's a first key, follow it
+	if let Some(key) = path.first()
+	{ // -------------------------------------------------------------------------------
+		return match node { // - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+			Value::Mapping(_) => collect_yaml_strings(node.get(*key), &path[1..]),
+			Value::Sequence(values) => values
+				.iter()
+				.flat_map(|value| collect_yaml_strings(Some(value), path))
+				.collect(),
+			_ => Vec::new(),
+		}; //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+	} // -------------------------------------------------------------------------------
+
+	// no more keys, collect scalar leaves
+	match node {
+		Value::String(value) => vec![value.clone()],
+		Value::Number(value) => vec![value.to_string()],
+		Value::Bool(value) => vec![value.to_string()],
+		Value::Sequence(values) => values
+			.iter()
+			.flat_map(|value| collect_yaml_strings(Some(value), path))
+			.collect(),
+		_ => Vec::new(),
+	}
+}
 
 /// `(WIP)` Helper to handle recursive YAML / JSON structures.
 /// 
