@@ -16,12 +16,6 @@ pub fn greet_user() {
     );
 }
 
-const ROOT: &str = "analytics";
-const ROOT_SUB: &str = "engagement";
-const ROOT_SUB_SUB: &str = "interactions_by_hour";
-const ROOT_SUB_SUB_SUB: &str = "details";
-const ROOT_SUB_SUB_SUB_SUB: &str = "rate_per_minute";
-
 const INLET: &[&str] = &["analytics", "engagement", "interactions_by_hour", "details", "rate_per_minute"];
 
 #[derive(Parser, Debug)]
