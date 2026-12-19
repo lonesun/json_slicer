@@ -1,15 +1,15 @@
-analytics:
-  total_viewers: 15000
+analytics:                      # <- DEPTH: ROOT
+  total_viewers: 15000          # <- DEPTH: ROOT_SUB
   engagement:
-    likes: 2500
+    likes: 2500                 # <- DEPTH: ROOT_SUB_SUB
     comments: 1200
     shares: 300
-    interactions_by_hour:
+    interactions_by_hour:       # <- DEPTH: ROOT_SUB_SUB_SUB
     - hour: 1
       count: 500
       details:
         type: like
-        rate_per_minute: 8.33
+        rate_per_minute: 8.33   # <- DEPTH: ROOT_SUB_SUB_SUB_SUB
     - hour: 2
       count: 1200
       details:
