@@ -27,7 +27,7 @@ fn main() {
         ------------------------------------------------------------------------------------\n\
         Once the program has the data, it can process it. This is where YAML is handled and\n\
         commands are extracted."
-    ); do_if_some_yaml(content_yaml);
+    ); let live_json = do_if_some_json(content_json); do_if_some_yaml(live_json);
 
 
 }
@@ -37,6 +37,16 @@ fn do_if_some_yaml(content: Option<String>)
     if let Some(yaml) = content.as_deref()
     { print_cmds(Cli::surface_command_line(yaml)); }
 } // -----------------------------------------------
+
+fn do_if_some_json(content: Option<String>) -> Option<String>
+{ // ---------------------------------------------------------------------
+    if let Some(json) = content.as_deref()
+    { // =================================================================
+        // let yaml: serde_yaml::Value = serde_json::from_str(json).unwrap();
+        // println!("\n{}\n", serde_yaml::to_string(&yaml).unwrap()); (optional: uncomment to print the whole YAML result)
+        Some(json.to_string())
+     } else { None }
+} // ---------------------------------------------------------------------
 
 fn consume_json(cli: &Cli) -> Option<String>
 { // -----------------------------------------------
